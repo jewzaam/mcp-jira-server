@@ -250,18 +250,6 @@ Get comprehensive relationship information for a specific JIRA issue.
 - Issue links with type and direction
 - Count of remote links
 
-#### 5. `get_descendants`
-Get all descendants of an issue based on relationship types and traversal depth.
-
-**Parameters:**
-- `issue_key` (string): Root JIRA issue key
-- `max_depth` (int, optional): Maximum traversal depth (-1 for unlimited, default: 3)
-- `include_subtasks` (bool, optional): Include subtask relationships (default: true)
-- `include_links` (bool, optional): Include issue links (default: true)
-- `include_parent_links` (bool, optional): Include custom parent-link fields (default: false)
-
-**Returns:** Tree structure with all descendant issues and traversal metadata.
-
 #### 6. `get_children`
 Get direct children of an issue (subtasks and optionally parent-link children).
 

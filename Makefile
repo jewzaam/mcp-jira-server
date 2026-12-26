@@ -280,7 +280,7 @@ install-cursor: setup install-mcp ## Install MCP JIRA server for Cursor integrat
 		exit 1; \
 	fi
 	@if [ ! -f "$$HOME/.cursor/mcp_jira_server.yaml" ]; then \
-		cp example_mcp_jira_server.yaml "$$HOME/.cursor/mcp_jira_server.yaml"; \
+		cp example_mcp_jira_server.yaml "$$HOME/.cursor/mcp_jira_server.yaml"; 		chmod 600 "$$HOME/.cursor/mcp_jira_server.yaml"; \
 		printf "$(GREEN)Configuration file created: $$HOME/.cursor/mcp_jira_server.yaml$(RESET)\n"; \
 	else \
 		printf "$(YELLOW)Configuration file already exists: $$HOME/.cursor/mcp_jira_server.yaml$(RESET)\n"; \
