@@ -73,6 +73,23 @@ class TestUpdateCursorConfig(unittest.TestCase):
             self.assertEqual(copy.read_text(encoding="utf-8"), "{not json")
             self.assertIn("jira", json.loads(cfg.read_text(encoding="utf-8"))["mcpServers"])
 
+    def test_non_object_mcp_servers_and_bad_encoding_are_copied(self):
+        path = Path(__file__).resolve().parent.parent / "scripts" / "update_cursor_config.py"
+        spec = importlib.util.spec_from_file_location("update_cursor_config", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for raw in (b'{"mcpServers": ["keep me"]}', b"\xff\xfe not utf-8"):
+            with tempfile.TemporaryDirectory() as tmp:
+                cfg = Path(tmp) / "mcp.json"
+                cfg.write_bytes(raw)
+                with patch.object(mod, "find_cursor_config", return_value=cfg), patch("builtins.print") as out:
+                    mod.update_cursor_config("py", "c.yaml", "/w")
+                msg = next(c[0][0] for c in out.call_args_list if "kept as" in c[0][0])
+                copy = Path(msg.split("kept as ")[1].split(")...")[0])
+                self.addCleanup(copy.unlink)
+                self.assertEqual(copy.read_bytes(), raw)
+                self.assertIn("jira", json.loads(cfg.read_text(encoding="utf-8"))["mcpServers"])
+
 
 if __name__ == "__main__":
     unittest.main()

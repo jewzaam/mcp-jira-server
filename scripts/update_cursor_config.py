@@ -22,6 +22,14 @@ def find_cursor_config():
     return Path("~/.cursor/mcp.json").expanduser()
 
 
+def _keep_copy(config_file):
+    """Copy config_file to the system temp dir (mkstemp: unique name, owner-only mode)."""
+    fd, backup = tempfile.mkstemp(prefix="mcp.json.invalid-")
+    os.close(fd)
+    shutil.copyfile(config_file, backup)
+    return backup
+
+
 def update_cursor_config(python_path, config_path, cwd_path):
     """Update the Cursor MCP configuration."""
     config_file = find_cursor_config()
@@ -50,15 +58,14 @@ def update_cursor_config(python_path, config_path, cwd_path):
             print(f"✓ Creating new Cursor config: {config_file}")
         if not isinstance(data, dict):
             raise json.JSONDecodeError("top level is not an object", "", 0)
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         # Keep the unreadable file instead of destroying the user's other MCP servers.
-        # Copy goes to the system temp dir (mkstemp: unique name, owner-only mode).
-        fd, backup = tempfile.mkstemp(prefix="mcp.json.invalid-")
-        os.close(fd)
-        shutil.copyfile(config_file, backup)
+        backup = _keep_copy(config_file)
         print(f"⚠ Invalid JSON in {config_file}, recreating (old file kept as {backup})...")
         data = {}
     if not isinstance(data.get("mcpServers", {}), dict):
+        backup = _keep_copy(config_file)
+        print(f"⚠ 'mcpServers' in {config_file} is not an object, replacing (old file kept as {backup})...")
         data["mcpServers"] = {}
     
     # Ensure mcpServers section exists
