@@ -5,7 +5,7 @@ JIRA Client - REST API client for JIRA interactions
 """
 
 import logging
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from typing import Optional, Dict, Any, Set, List
 
 import requests
@@ -87,11 +87,7 @@ class JiraClient:
 
         # Log response details for debugging
         logging.debug(f"Response status: {response.status_code}")
-        try:
-            logging.debug(f"Response headers: {dict(response.headers)}")
-        except (TypeError, AttributeError):
-            # Handle case where headers might be a Mock in tests
-            logging.debug(f"Response headers: {response.headers}")
+        # Headers are deliberately not logged: they can carry session cookies.
 
         # Handle common error cases
         if response.status_code == 401:
@@ -123,7 +119,7 @@ class JiraClient:
         Raises:
             Exception: If API request fails
         """
-        url = urljoin(self.api_base, f'issue/{issue_key}')
+        url = urljoin(self.api_base, f'issue/{quote(str(issue_key), safe="")}')
         params = {}
         if expand:
             params['expand'] = expand
@@ -152,7 +148,7 @@ class JiraClient:
         Raises:
             Exception: If API request fails
         """
-        url = urljoin(self.api_base, f'issue/{issue_key}/remotelink')
+        url = urljoin(self.api_base, f'issue/{quote(str(issue_key), safe="")}/remotelink')
 
         return self._make_api_request(
             url,
@@ -181,7 +177,10 @@ class JiraClient:
         url = urljoin(self.api_base, 'search')
         # Search using JQL for issues where the parent link field equals the given issue key
         # Escape the field name and issue key to handle special characters
-        jql = f'"{parent_link_field}" = "{issue_key}"'
+        def _esc(value: str) -> str:
+            return str(value).replace("\\", "\\\\").replace('"', '\\"')
+
+        jql = f'"{_esc(parent_link_field)}" = "{_esc(issue_key)}"'
         params = {
             'jql': jql,
             'fields': 'key',  # Only need the key field

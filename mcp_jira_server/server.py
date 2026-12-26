@@ -719,7 +719,6 @@ def create_server(
             "2. Use get_issue() for detailed information about specific issues "
             "3. EXPLORE RELATIONSHIPS with: "
             "   - get_issue_relationships() for relationship overview "
-            "   - get_descendants() for impact analysis (what depends on this?) "
             "   - get_ancestors() for context (what is this part of?) "
             "   - get_children() for immediate children only "
             "   - get_parent() for immediate parent only "
@@ -794,7 +793,7 @@ def create_server(
         description=(
             "Get a comprehensive overview of all relationships for an issue: parent, subtasks, "
             "issue links (blocks/depends), and remote links. Use this for a quick relationship "
-            "summary before diving deeper with get_children(), get_parent(), or get_descendants(). "
+            "summary before diving deeper with get_children() or get_parent(). "
             "Ideal for understanding an issue's context within the project hierarchy."
         ),
         annotations=ToolAnnotations(

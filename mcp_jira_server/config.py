@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 """Configuration loader for mcp_jira_server.
 
 Loads YAML (or JSON) files containing connection details so that the JIRA MCP
@@ -21,6 +19,8 @@ bearer_token: abc123        # Personal Access Token (no username needed)
 field_cache_ttl: 3600       # TTL for field discovery cache in seconds (default: 3600 = 1 hour)
 ```
 """
+
+from __future__ import annotations
 
 from pathlib import Path
 import os
