@@ -2,7 +2,6 @@
 
 ![PR Check](https://github.com/jewzaam/mcp-jira-server/workflows/PR%20Check/badge.svg)
 ![Coverage Check](https://github.com/jewzaam/mcp-jira-server/workflows/Coverage%20Check/badge.svg)
-[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/jewzaam/mcp-jira-server/main/.github/badges/coverage.json)](https://github.com/jewzaam/mcp-jira-server/actions/workflows/coverage-badge.yml)
 
 A read-only Model Context Protocol (MCP) server that provides AI assistants with tools to search and retrieve JIRA issues. This server integrates with AI tools like Claude Desktop, VS Code, and other MCP-compatible clients.
 
